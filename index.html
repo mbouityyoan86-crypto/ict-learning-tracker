@@ -23,11 +23,32 @@
 <header class="topbar"><div><div class="brand">ICT <span>LEARNING TRACKER</span></div><small>MASTER YOUR EXECUTION</small></div><div class="user-area"><span id="user-email"></span><button id="logout" class="secondary small">Déconnexion</button></div></header>
 <main>
 <section class="hero"><div><p class="eyebrow">ESPACE PERSONNEL · NAS100 / ICT-SMC</p><h1>Ta progression.<br><em>Ta discipline.</em></h1><p class="muted">Apprends, documente, teste et valide tes compétences.</p></div><div class="hero-stat"><strong id="progress">0%</strong><span>maîtrise des concepts</span><div class="progress"><i id="progressbar"></i></div></div></section>
-<nav class="tabs"><button class="tab active" data-tab="overview">Vue d'ensemble</button><button class="tab" data-tab="videos">Vidéos YouTube</button><button class="tab" data-tab="concepts">Concepts ICT</button><button class="tab" data-tab="practice">Exercices & notes</button></nav>
+<nav class="tabs"><button class="tab active" data-tab="overview">Vue d'ensemble</button><button class="tab" data-tab="calendar">Calendrier</button><button class="tab" data-tab="analytics">Progression</button><button class="tab" data-tab="videos">Vidéos YouTube</button><button class="tab" data-tab="concepts">Concepts ICT</button><button class="tab" data-tab="practice">Exercices & notes</button></nav>
 <section id="overview" class="panel">
 <div class="metrics"><article><span>Vidéos terminées</span><b id="video-count">0/0</b></article><article><span>Concepts maîtrisés</span><b id="concept-count">0/10</b></article><article><span>Exercices réalisés</span><b id="exercise-count">0</b></article><article><span>Moyenne exercices</span><b id="average">—</b></article></div>
 <div class="section-head"><div><p class="eyebrow">TON PARCOURS</p><h2>Priorités d'apprentissage</h2></div></div><div id="priorities" class="stack"></div>
 <div class="tip"><b>Règle de validation</b><p>Ne marque pas un concept « maîtrisé » uniquement parce que tu as regardé une vidéo. Tu dois pouvoir l'expliquer, le reconnaître sur plusieurs graphiques, identifier ses limites et le tester avec une méthode reproductible.</p></div>
+</section>
+<section id="calendar" class="panel hidden">
+<div class="section-head"><div><p class="eyebrow">ORGANISATION</p><h2>Calendrier d'apprentissage</h2><p class="muted">Planifie tes séances et retrouve les jours où tu as travaillé.</p></div></div>
+<div class="calendar-layout">
+ <div class="calendar-card">
+  <div class="calendar-head"><button id="month-prev" class="secondary small" aria-label="Mois précédent">←</button><h3 id="calendar-month"></h3><button id="month-next" class="secondary small" aria-label="Mois suivant">→</button></div>
+  <div class="calendar-grid calendar-weekdays"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+  <div id="calendar-days" class="calendar-grid"></div>
+  <p class="calendar-legend"><i></i> Activité ou séance planifiée</p>
+ </div>
+ <div class="calendar-side">
+  <form id="event-form" class="form-card"><h3>Planifier une séance</h3><label>Intitulé<input id="event-title" required maxlength="90" placeholder="Ex. Réviser les FVG"></label><label>Date<input id="event-date" type="date" required></label><label>Type<select id="event-type"><option value="Vidéo">Vidéo</option><option value="Révision">Révision</option><option value="Backtest">Backtest</option><option value="Exercice">Exercice</option></select></label><button>Ajouter au calendrier</button></form>
+  <div class="calendar-card"><h3 id="selected-date-title">Séances du jour</h3><div id="selected-events" class="stack compact-stack"></div></div>
+ </div>
+</div>
+</section>
+<section id="analytics" class="panel hidden">
+<div class="section-head"><div><p class="eyebrow">ANALYSE DE PERFORMANCE</p><h2>Ta courbe de progression</h2><p class="muted">Évolution calculée à partir des vidéos terminées, concepts maîtrisés et exercices enregistrés depuis l'activation du suivi.</p></div></div>
+<div class="chart-card"><div class="chart-toolbar"><div><span class="chart-label">Activités validées</span><b id="chart-total">0</b></div><div class="range-switch"><button class="range-btn active" data-range="7">7 jours</button><button class="range-btn" data-range="30">30 jours</button><button class="range-btn" data-range="90">90 jours</button></div></div><div id="progress-chart" class="chart-wrap"></div><div class="chart-foot"><span>Nombre d'actions d'apprentissage par jour</span><span id="chart-period"></span></div></div>
+<div class="metrics analytics-metrics"><article><span>Jours actifs</span><b id="active-days">0</b></article><article><span>Séances planifiées</span><b id="planned-count">0</b></article><article><span>Activités enregistrées</span><b id="activity-count">0</b></article><article><span>Série actuelle</span><b id="streak-count">0 j</b></article></div>
+<div class="section-head"><div><p class="eyebrow">RÉGULARITÉ</p><h2>Dernières activités</h2></div></div><div id="activity-list" class="stack"></div>
 </section>
 <section id="videos" class="panel hidden">
 <div class="section-head"><div><p class="eyebrow">BIBLIOTHÈQUE</p><h2>Mes vidéos YouTube</h2><p class="muted">Ajoute les leçons que tu suis et coche-les après visionnage.</p></div></div>
