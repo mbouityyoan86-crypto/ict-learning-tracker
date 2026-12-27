@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICT Learning Tracker</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<div id="auth" class="auth-wrap">
+  <section class="auth-card">
+    <div class="brand-mark">ICT</div><p class="eyebrow">TRADING ACADEMY · ADVANCED</p>
+    <h1>ICT Learning Tracker</h1>
+    <p class="muted">Connecte-toi pour retrouver ta progression sur tes appareils.</p>
+    <label>Adresse e-mail<input id="email" type="email" placeholder="toi@exemple.com" autocomplete="email"></label>
+    <label>Mot de passe<input id="password" type="password" placeholder="6 caractères minimum" autocomplete="current-password"></label>
+    <div class="auth-actions"><button id="signup" class="secondary">Créer mon compte</button><button id="login">Se connecter</button></div>
+    <p id="auth-msg" class="message"></p>
+  </section>
+</div>
+<div id="app" class="hidden">
+<header class="topbar"><div><div class="brand">ICT <span>LEARNING TRACKER</span></div><small>MASTER YOUR EXECUTION</small></div><div class="user-area"><span id="user-email"></span><button id="logout" class="secondary small">Déconnexion</button></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">ESPACE PERSONNEL · NAS100 / ICT-SMC</p><h1>Ta progression.<br><em>Ta discipline.</em></h1><p class="muted">Apprends, documente, teste et valide tes compétences.</p></div><div class="hero-stat"><strong id="progress">0%</strong><span>maîtrise des concepts</span><div class="progress"><i id="progressbar"></i></div></div></section>
+<nav class="tabs"><button class="tab active" data-tab="overview">Vue d'ensemble</button><button class="tab" data-tab="videos">Vidéos YouTube</button><button class="tab" data-tab="concepts">Concepts ICT</button><button class="tab" data-tab="practice">Exercices & notes</button></nav>
+<section id="overview" class="panel">
+<div class="metrics"><article><span>Vidéos terminées</span><b id="video-count">0/0</b></article><article><span>Concepts maîtrisés</span><b id="concept-count">0/10</b></article><article><span>Exercices réalisés</span><b id="exercise-count">0</b></article><article><span>Moyenne exercices</span><b id="average">—</b></article></div>
+<div class="section-head"><div><p class="eyebrow">TON PARCOURS</p><h2>Priorités d'apprentissage</h2></div></div><div id="priorities" class="stack"></div>
+<div class="tip"><b>Règle de validation</b><p>Ne marque pas un concept « maîtrisé » uniquement parce que tu as regardé une vidéo. Tu dois pouvoir l'expliquer, le reconnaître sur plusieurs graphiques, identifier ses limites et le tester avec une méthode reproductible.</p></div>
+</section>
+<section id="videos" class="panel hidden">
+<div class="section-head"><div><p class="eyebrow">BIBLIOTHÈQUE</p><h2>Mes vidéos YouTube</h2><p class="muted">Ajoute les leçons que tu suis et coche-les après visionnage.</p></div></div>
+<form id="video-form" class="form-card"><label>Titre de la vidéo<input id="v-title" required placeholder="Ex. ICT 2022 Mentorship — Episode 1"></label><label>Lien YouTube<input id="v-url" type="url" placeholder="https://youtube.com/..."></label><label>Module associé<select id="v-module"></select></label><button>Ajouter la vidéo</button></form>
+<div id="video-list" class="stack"></div>
+</section>
+<section id="concepts" class="panel hidden">
+<div class="section-head"><div><p class="eyebrow">COMPÉTENCES</p><h2>Maîtrise des concepts ICT</h2><p class="muted">Actualise ton niveau au fur et à mesure de tes tests.</p></div></div><div id="concept-list" class="stack"></div>
+</section>
+<section id="practice" class="panel hidden">
+<div class="section-head"><div><p class="eyebrow">APPLICATION</p><h2>Journal de pratique</h2><p class="muted">Consigne tes analyses, backtests, erreurs et découvertes.</p></div></div>
+<form id="exercise-form" class="form-card"><label>Analyse / exercice<textarea id="e-text" required rows="4" placeholder="Ex. NAS100 M5 : sweep de SSL, displacement, MSS haussier, FVG..."></textarea></label><label>Auto-évaluation : <b id="score-value">5/10</b><input id="e-score" type="range" min="0" max="10" value="5"></label><button>Enregistrer l'exercice</button></form>
+<div id="exercise-list" class="stack"></div>
+<div class="form-card"><label>Mon carnet de notes<textarea id="notes" rows="7" placeholder="Ce que j'ai compris…&#10;Mes erreurs récurrentes…&#10;Les questions à revoir…"></textarea></label><button id="save-notes">Enregistrer mes notes</button></div>
+</section>
+<footer>ICT Learning Tracker · Tes données sont privées et associées à ton compte.</footer>
+</main></div>
+<div id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
